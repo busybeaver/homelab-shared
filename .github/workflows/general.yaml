@@ -76,7 +76,7 @@ jobs:
 
     steps:
       - name: StepSecurity - Harden Github-hosted Runners
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
+        uses: step-security/harden-runner@v2.24.1
         with:
           egress-policy: block
           disable-telemetry: true
@@ -93,7 +93,7 @@ jobs:
 
       - name: Git - Checkout
         id: git_checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # Checkout full git history; required by git-leaks
           fetch-depth: 0
@@ -113,7 +113,7 @@ jobs:
 
       - name: SuperLinter - Lint Files
         id: superlinter_scan
-        uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854  # v9.0.0
+        uses: super-linter/super-linter/slim@v9.0.0
 
   git_secrets:
     name: 'Git Secret Exposure Checks'
@@ -131,7 +131,7 @@ jobs:
 
     steps:
       - name: StepSecurity - Harden Github-hosted Runners
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
+        uses: step-security/harden-runner@v2.24.1
         with:
           egress-policy: block
           disable-telemetry: true
@@ -144,14 +144,14 @@ jobs:
 
       - name: Git - Checkout
         id: git_checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # Checkout full git history; required by GitGuardian
           fetch-depth: 0
 
       - name: GitGuardian - Scan For Commited Secrets
         id: gitguardian_scan
-        uses: GitGuardian/ggshield-action@60b8b0ad58c307757756e0aa127e23170ef73c2f  # v1.57.0
+        uses: GitGuardian/ggshield-action@v1.57.0
 
         env:
           GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
@@ -175,7 +175,7 @@ jobs:
 
     steps:
       - name: StepSecurity - Harden Github-hosted Runners
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
+        uses: step-security/harden-runner@v2.24.1
         with:
           egress-policy: block
           disable-telemetry: true
@@ -192,11 +192,11 @@ jobs:
 
       - name: Git - Checkout
         id: git_checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Cosign - Setup
         id: cosign_setup
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
+        uses: sigstore/cosign-installer@v4.1.4
         with:
           cosign-release: ${{ env.COSIGN_VERSION }}
 
