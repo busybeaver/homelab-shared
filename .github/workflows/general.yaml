@@ -59,7 +59,10 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       # https://github.com/actions/runner/issues/409#issuecomment-752775072
-      FILTER_REGEX_EXCLUDE: ${{ inputs.filterRegexExclude || 'none' }}
+      # The shared Justfile uses Just recipe syntax, which is incompatible with shell linting.
+      FILTER_REGEX_EXCLUDE: >-
+        ${{ format('{0}|{1}', '(^|/)\.github/justfile\.shared$',
+        inputs.filterRegexExclude || 'none') }}
       VALIDATE_ALL_CODEBASE: ${{ github.event_name != 'pull_request' }}
       VALIDATE_BASH: true
       VALIDATE_EDITORCONFIG: true
