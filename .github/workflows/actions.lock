@@ -16,7 +16,7 @@ workflows:
         - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/repository.yaml':
         - 'actions/create-github-app-token@v3.5.0'
-        - 'amannn/action-semantic-pull-request@v6.1.4'
+        - 'amannn/action-semantic-pull-request@v6.1.5'
         - 'gsactions/commit-message-checker@v2.0.0'
         - 'hmarr/auto-approve-action@v4.0.0'
         - 'peter-evans/enable-pull-request-automerge@v3.0.0'
@@ -43,9 +43,9 @@ dependencies:
         commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
-    'amannn/action-semantic-pull-request@v6.1.4':
-        ref: 'v6.1.4'
-        commit: 'sha1-66e72920af32222769c386d81f89656ebcb6d6d5'
+    'amannn/action-semantic-pull-request@v6.1.5':
+        ref: 'v6.1.5'
+        commit: 'sha1-b0fd9c20aede61f407aa35cbbc880859a51ceac5'
         owner_id: 4038316
         repo_id: 220418983
     'betahuhn/repo-file-sync-action@v1.21.1':
